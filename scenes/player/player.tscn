@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cdryqr6qyljsb"]
+
+[ext_resource type="Script" uid="uid://dawbb7yhctfo0" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Script" uid="uid://xslg7tu21nkx" path="res://scripts/components/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://cndea3brpwurf" path="res://scripts/components/hurtbox_component.gd" id="3_hurtbox"]
+[ext_resource type="Script" uid="uid://bfphy0ayhw285" path="res://scripts/player/weapon_system.gd" id="4_weapon"]
+[ext_resource type="Script" uid="uid://vjtmmb2bxeho" path="res://scripts/components/flash_effect.gd" id="5_flash"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hurtbox"]
+
+[node name="Player" type="CharacterBody2D" unique_id=682499845]
+collision_mask = 2
+script = ExtResource("1_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1437131681]
+hframes = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=32295045]
+shape = SubResource("CircleShape2D_body")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=173769024]
+script = ExtResource("2_health")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=554561157]
+collision_mask = 10
+script = ExtResource("3_hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=2087224838]
+shape = SubResource("CircleShape2D_hurtbox")
+
+[node name="WeaponSystem" type="Node2D" parent="." unique_id=139269277]
+script = ExtResource("4_weapon")
+
+[node name="FlashEffect" type="Node" parent="." unique_id=1745914844]
+script = ExtResource("5_flash")

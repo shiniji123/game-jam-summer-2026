@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bjjpcq3v50wl0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dkjbp"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_agfs1"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=511890161]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=761033211]
+shape = SubResource("RectangleShape2D_dkjbp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1289701435]
+sprite_frames = SubResource("SpriteFrames_agfs1")
+animation = &"idle"
